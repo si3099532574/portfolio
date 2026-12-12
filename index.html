@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ZR Tech — Websites, Management Systems &amp; ERP Systems</title>
+<meta name="description" content="ZR Tech builds professional websites, management systems and ERP systems. View live projects and start your project.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0b12'/%3E%3Cg fill='none' stroke-width='6.5' stroke-linecap='butt' stroke-linejoin='bevel'%3E%3Cpath d='M9 18h19L9 46h19' stroke='url(%23g)'/%3E%3Cpath d='M36 46V18h5.5a8 8 0 0 1 0 16H36' stroke='%23fff'/%3E%3Cpath d='M43 34L51 46' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080f; --bg2:#0d0d18; --ink:#f4f4fb; --muted:#a7a7c2; --faint:#7c7c99;
+  --violet:#8b5cf6; --violet2:#a78bfa; --cyan:#22d3ee; --cyan2:#67e8f9;
+  --grad:linear-gradient(92deg,#8b5cf6 0%,#6366f1 48%,#22d3ee 100%);
+  --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.11); --radius:22px;
+  --shadow:0 24px 60px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#05050a;color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:17.5px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:40px}
+::selection{background:rgba(139,92,246,.55)}
+
+/* ---------- Preview toggle bar ---------- */
+.preview-bar{position:sticky;top:0;z-index:80;height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:nowrap;
+  padding:8px clamp(14px,3vw,34px);background:rgba(8,8,15,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.preview-bar .pb-label{font-family:"Sora",sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
+.pb-dot{width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(34,211,238,.9)}
+.pb-label small{display:block;font-family:"Manrope",sans-serif;font-weight:600;color:var(--faint);font-size:12.5px;line-height:1.3}
+.toggle{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.toggle button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:15px;padding:8px 20px;border-radius:999px;display:flex;align-items:center;gap:8px;transition:.25s}
+.toggle button svg{width:17px;height:17px;flex:none}
+.toggle button[aria-pressed="true"]{background:var(--grad);color:#fff;box-shadow:0 6px 22px rgba(99,102,241,.5)}
+.toggle button:focus-visible,a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+/* ---------- Stage / phone frame ---------- */
+.stage{transition:.35s}
+.page{container-type:inline-size;container-name:page;background:var(--bg);position:relative;margin:0 auto;width:100%}
+body.preview-mobile{background:radial-gradient(900px 600px at 50% -80px,rgba(139,92,246,.28),transparent 65%),#05050a}
+body.preview-mobile .stage{padding:30px 12px 56px}
+body.preview-mobile .page{width:min(392px,96vw);height:min(800px,calc(100dvh - 150px));min-height:560px;overflow-y:auto;overflow-x:hidden;
+  border:11px solid #1b1b28;border-radius:48px;box-shadow:0 40px 100px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.14),0 0 70px rgba(99,102,241,.35);scrollbar-width:thin}
+body.preview-mobile .page::before{content:"";display:block;width:112px;height:24px;margin:12px auto 2px;background:#000;border-radius:999px;pointer-events:none}
+body.preview-mobile .site-header{top:0}
+.phone-hint{display:none;text-align:center;color:var(--muted);font-size:14.5px;font-weight:600;padding:0 16px 8px}
+body.preview-mobile .phone-hint{display:block}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:64px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:14px clamp(18px,4.5vw,56px);background:rgba(8,8,15,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.logo{display:flex;align-items:center;gap:13px;text-decoration:none;min-height:44px}
+.logo-mark{width:46px;height:46px;flex:none;border-radius:13px;background:linear-gradient(145deg,rgba(139,92,246,.25),rgba(34,211,238,.18));border:1px solid rgba(167,139,250,.45);display:grid;place-items:center;box-shadow:0 0 26px rgba(99,102,241,.35)}
+.logo-mark svg{width:31px;height:31px}
+.logo-text{font-family:"Sora",sans-serif;font-weight:800;font-size:23px;letter-spacing:.02em;line-height:1}
+.logo-text em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-text small{display:block;font-family:"Manrope",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.34em;color:var(--faint);margin-top:4px}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{text-decoration:none;font-weight:700;font-size:15.5px;color:var(--muted);padding:10px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav a.btn{color:#fff;white-space:nowrap}
+.nav a.btn:hover{background:var(--grad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;font-size:16px;
+  padding:13px 26px;border-radius:999px;border:1px solid transparent;transition:.25s;min-height:48px}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 12px 34px rgba(99,102,241,.45)}
+.btn-grad:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(99,102,241,.6)}
+.btn-ghost{background:var(--glass);border-color:var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:var(--glass2);border-color:rgba(103,232,249,.5)}
+.btn-sm{padding:10px 20px;min-height:44px;font-size:15px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:clamp(56px,8cqw,104px) clamp(20px,5cqw,64px) clamp(48px,6cqw,80px);text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:
+   radial-gradient(720px 420px at 18% -60px,rgba(139,92,246,.42),transparent 65%),
+   radial-gradient(760px 460px at 86% 10%,rgba(34,211,238,.30),transparent 65%),
+   radial-gradient(560px 380px at 50% 115%,rgba(99,102,241,.30),transparent 65%);
+  animation:heroGlow 9s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 32%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(ellipse 85% 75% at 50% 32%,#000 30%,transparent 78%)}
+@keyframes heroGlow{from{opacity:.75;transform:scale(1)}to{opacity:1;transform:scale(1.07)}}
+.hero-inner{position:relative;z-index:2;max-width:1020px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:9px;background:var(--glass);border:1px solid rgba(167,139,250,.4);backdrop-filter:blur(10px);
+  padding:8px 18px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan2)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399}
+.hero h1{font-size:clamp(40px,7.4cqw,82px);font-weight:800;margin:26px 0 0}
+.hero h1 .grad{background:linear-gradient(92deg,#a78bfa,#818cf8 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{max-width:760px;margin:24px auto 0;font-size:clamp(17.5px,2cqw,20.5px);color:var(--muted)}
+.hero-sub strong{color:#fff}
+.specialty{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:34px auto 0;max-width:900px}
+.spec{flex:1 1 220px;max-width:290px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:20px 18px;backdrop-filter:blur(14px);text-align:left}
+.spec svg{width:30px;height:30px;margin-bottom:10px}
+.spec b{display:block;font-family:"Sora",sans-serif;font-size:18.5px}
+.spec span{color:var(--muted);font-size:14.5px;line-height:1.5;display:block;margin-top:4px}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:38px}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(52px,7cqw,92px) clamp(20px,5cqw,64px);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.kicker{font-size:13.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan2);margin-bottom:14px}
+h2{font-size:clamp(32px,4.6cqw,52px);font-weight:800}
+h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:720px;margin-top:16px;font-size:18px}
+.sec-head{margin-bottom:42px}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;backdrop-filter:blur(14px);transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.55);box-shadow:var(--shadow),0 0 44px rgba(99,102,241,.22)}
+.card.featured{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr}
+.visual{position:relative;min-height:230px;display:grid;place-items:center;overflow:hidden}
+.card.featured .visual{min-height:320px}
+.visual .mock{width:74%;max-width:430px;background:rgba(10,10,20,.72);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px;backdrop-filter:blur(8px);box-shadow:0 26px 50px rgba(0,0,0,.45)}
+.mock-bar{display:flex;gap:6px;margin-bottom:14px}
+.mock-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35)}
+.mock-bar i:first-child{background:#f87171}.mock-bar i:nth-child(2){background:#fbbf24}.mock-bar i:nth-child(3){background:#34d399}
+.mock-line{height:12px;border-radius:6px;background:rgba(255,255,255,.28);margin-bottom:10px}
+.mock-line.w60{width:60%}.mock-line.w40{width:40%}
+.mock-line.grad{background:var(--grad);height:16px;width:72%}
+.mock-row{display:flex;gap:10px;margin-top:14px}
+.mock-box{flex:1;height:52px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14)}
+.mock-box.hot{background:linear-gradient(140deg,rgba(139,92,246,.75),rgba(34,211,238,.65))}
+.v-perfume{background:radial-gradient(420px 300px at 30% 20%,rgba(251,191,36,.5),transparent 65%),linear-gradient(140deg,#2a1a3e,#12081f)}
+.v-textile{background:radial-gradient(420px 300px at 75% 15%,rgba(52,211,153,.45),transparent 65%),linear-gradient(140deg,#0c2b2e,#081418)}
+.v-estate{background:radial-gradient(420px 300px at 25% 15%,rgba(56,189,248,.5),transparent 65%),linear-gradient(140deg,#12233f,#0a0f22)}
+.v-brand{background:radial-gradient(420px 300px at 70% 20%,rgba(139,92,246,.6),transparent 65%),linear-gradient(140deg,#1d1436,#0d0a1c)}
+.v-traders{background:radial-gradient(420px 300px at 30% 20%,rgba(245,197,66,.45),transparent 65%),linear-gradient(140deg,#1c2438,#0b0e1a)}
+.visual .big-mark{font-family:"Sora",sans-serif;font-weight:800;font-size:64px;color:rgba(255,255,255,.92);text-shadow:0 10px 40px rgba(0,0,0,.5);letter-spacing:.02em}
+.visual .big-mark em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.live-badge{position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;gap:7px;background:rgba(6,30,22,.78);border:1px solid rgba(52,211,153,.55);
+  color:#6ee7b7;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 13px;border-radius:999px;backdrop-filter:blur(8px)}
+.live-badge i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+.card-body{padding:26px 28px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body h3{font-size:24px}
+.card.featured .card-body{justify-content:center}
+.card-body p{color:var(--muted);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tag{font-size:13px;font-weight:700;color:var(--cyan2);background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.28);padding:5px 12px;border-radius:999px}
+.card-actions{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.card-actions .url{font-size:13.5px;color:var(--faint);font-weight:600;word-break:break-all}
+
+/* Coming soon */
+.soon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.soon{background:rgba(255,255,255,.03);border:1.5px dashed rgba(167,139,250,.4);border-radius:var(--radius);padding:26px;transition:.3s}
+.soon:hover{border-color:rgba(34,211,238,.65);background:rgba(255,255,255,.05)}
+.soon svg{width:34px;height:34px;margin-bottom:14px}
+.soon h3{font-size:19.5px;margin-bottom:7px}
+.soon p{color:var(--muted);font-size:15px}
+.soon .soon-badge{display:inline-block;margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:var(--grad);padding:6px 14px;border-radius:999px}
+
+/* Services */
+.alt{background:linear-gradient(180deg,rgba(139,92,246,.06),rgba(34,211,238,.04));border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;backdrop-filter:blur(14px);transition:.3s;position:relative}
+.service:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.5)}
+.service.core{border-color:rgba(167,139,250,.55);background:linear-gradient(160deg,rgba(139,92,246,.14),rgba(34,211,238,.07))}
+.service .num{font-family:"Sora",sans-serif;font-weight:800;font-size:15px;color:var(--faint)}
+.service svg{width:38px;height:38px;margin:16px 0 14px}
+.service h3{font-size:21.5px;margin-bottom:9px}
+.service p{color:var(--muted);font-size:15.5px}
+.service ul{margin:16px 0 0;padding:0;list-style:none}
+.service li{color:var(--muted);font-size:15px;padding:5px 0 5px 26px;position:relative}
+.service li::before{content:"";position:absolute;left:2px;top:13px;width:13px;height:8px;border-left:3px solid var(--cyan);border-bottom:3px solid var(--cyan);transform:rotate(-45deg)}
+.core-tag{position:absolute;top:22px;right:22px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--grad);padding:5px 12px;border-radius:999px}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+.step{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;backdrop-filter:blur(12px)}
+.step .n{width:52px;height:52px;border-radius:16px;background:var(--grad);display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;font-size:21px;color:#fff;box-shadow:0 12px 30px rgba(99,102,241,.45);margin-bottom:18px}
+.step h3{font-size:19.5px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+
+/* About + enquiry */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
+.about-card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:34px;backdrop-filter:blur(14px)}
+.about-card p{color:var(--muted);margin-top:14px;font-size:16.5px}
+.about-card p strong{color:#fff}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.value{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px}
+.value b{font-family:"Sora",sans-serif;font-size:16px;display:block;margin-bottom:4px}
+.value span{color:var(--muted);font-size:14px;line-height:1.5;display:block}
+.enquiry{background:linear-gradient(160deg,rgba(139,92,246,.16),rgba(34,211,238,.08));border:1px solid rgba(167,139,250,.45);border-radius:var(--radius);padding:34px;backdrop-filter:blur(14px)}
+.enquiry h3{font-size:26px}
+.enquiry>p{color:var(--muted);margin:12px 0 20px;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:rgba(8,8,15,.45);color:var(--muted);font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:999px;min-height:42px;transition:.2s}
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+textarea{width:100%;min-height:118px;resize:vertical;background:rgba(8,8,15,.55);border:1px solid var(--line);border-radius:16px;color:var(--ink);
+  font:inherit;font-size:16px;padding:16px}
+textarea::placeholder{color:var(--faint)}
+.enquiry .btn{width:100%;margin-top:16px}
+.copy-note{min-height:24px;margin-top:12px;font-size:14.5px;font-weight:700;color:#6ee7b7;text-align:center}
+
+/* Contact details */
+.hero-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.contact-pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:11px 20px;border-radius:999px;
+  background:rgba(8,8,15,.5);border:1px solid rgba(167,139,250,.45);backdrop-filter:blur(10px);
+  font-weight:800;font-size:15.5px;text-decoration:none;transition:.25s;word-break:break-all}
+.contact-pill svg{width:19px;height:19px;flex:none}
+.contact-pill:hover{border-color:rgba(103,232,249,.7);background:rgba(34,211,238,.1);transform:translateY(-2px)}
+.enquiry-contact{display:grid;gap:10px;margin:0 0 22px}
+.contact-row{display:flex;align-items:center;gap:14px;background:rgba(8,8,15,.5);border:1px solid var(--line);
+  border-radius:16px;padding:13px 16px;text-decoration:none;transition:.25s;min-height:62px}
+.contact-row:hover{border-color:rgba(103,232,249,.6);background:rgba(34,211,238,.08)}
+.contact-row .c-icon{width:42px;height:42px;flex:none;border-radius:13px;background:var(--grad);display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(99,102,241,.45)}
+.contact-row .c-icon svg{width:20px;height:20px}
+.contact-row small{display:block;color:var(--faint);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.contact-row b{display:block;font-size:16.5px;line-height:1.35;word-break:break-all}
+.foot-contact{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.foot-contact a{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;
+  font-size:15.5px;padding:7px 0;min-height:40px;word-break:break-all}
+.foot-contact a svg{width:18px;height:18px;flex:none}
+.foot-contact a:hover{color:var(--cyan2)}
+
+/* Footer */
+footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,64px) 52px;background:rgba(255,255,255,.02)}
+.foot{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
+.foot p{color:var(--faint);font-size:14.5px;max-width:460px;margin-top:10px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px}
+.foot-links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.foot-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.copyright{max-width:1240px;margin:30px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);color:var(--faint);font-size:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+
+/* ---------- Container-width responsive (works in phone frame too) ---------- */
+@container page (max-width:1020px){
+  .services{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .soon-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .nav a:not(.btn){display:none}
+}
+@container page (max-width:720px){
+  .projects{grid-template-columns:1fr}
+  .card.featured{grid-template-columns:1fr}
+  .card.featured .visual{min-height:240px}
+  .services,.soon-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .values{grid-template-columns:1fr}
+  .site-header{padding:11px 14px;gap:10px}
+  .logo{gap:9px}
+  .logo-text{font-size:18px;white-space:nowrap}
+  .logo-text small{font-size:8.5px;letter-spacing:.24em;white-space:nowrap}
+  .logo-mark{width:40px;height:40px;border-radius:11px}
+  .logo-mark svg{width:27px;height:27px}
+  .nav .btn{padding:9px 15px;font-size:13.5px;min-height:42px}
+  .pill{font-size:11.5px;letter-spacing:.04em;padding:7px 13px;white-space:nowrap}
+  .hero{padding-top:44px}
+  .spec{max-width:none;flex-basis:100%}
+  .hero-cta .btn{flex:1 1 100%}
+  .card-body{padding:22px}
+  .about-card,.enquiry{padding:26px 22px}
+  section{padding-left:18px;padding-right:18px}
+}
+@media (max-width:560px){
+  .preview-bar{height:58px;padding:7px 12px;justify-content:center}
+  .preview-bar .pb-label{display:none}
+  .toggle button{padding:7px 12px;font-size:13.5px;min-height:38px;gap:6px}
+  .site-header{top:58px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero::before{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <div class="pb-label"><span class="pb-dot"></span><span>ZR Tech — Sample 3<small>Desktop ya Mobile, dono mein dekh lein</small></span></div>
+  <div class="toggle" role="group" aria-label="Preview mode">
+    <button type="button" id="btnDesktop" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>
+      Desktop
+    </button>
+    <button type="button" id="btnMobile" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+      Mobile
+    </button>
+  </div>
+</div>
+<p class="phone-hint" style="margin-top:22px">Ye mobile par bilkul aisi dikhegi — phone ke andar scroll kar ke poori dekh lein.</p>
+
+<div class="stage">
+<div class="page" id="page">
+
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="ZR Tech home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img" aria-label="ZR"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g fill="none" stroke-width="6.5" stroke-linecap="butt" stroke-linejoin="bevel"><path d="M9 18h19L9 46h19" stroke="url(#lg1)"/><path d="M36 46V18h5.5a8 8 0 0 1 0 16H36" stroke="#fff"/><path d="M43 34L51 46" stroke="#fff"/></g></svg>
+      </span>
+      <span class="logo-text">ZR <em>TECH</em><small>SOFTWARE STUDIO</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a class="btn btn-grad btn-sm" href="#enquiry">Start a Project</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="hero-inner">
+      <span class="pill"><i></i> ZR Tech · Software Studio</span>
+      <h1>We build <span class="grad">Websites,</span><br>Management Systems<br>&amp; <span class="grad">ERP Systems</span></h1>
+      <p class="hero-sub">ZR Tech ki specialty hai <strong>professional websites, management systems aur ERP systems</strong> banana — jo aap ke business ko online bhi mazboot karein aur roz ka kaam bhi asaan.</p>
+
+      <div class="specialty">
+        <div class="spec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 6h.01M10 6h.01M9 21h6"/></svg>
+          <b>Websites</b><span>Business, e-commerce aur brand websites — tez, khoobsurat aur mobile-friendly.</span>
+        </div>
+        <div class="spec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          <b>Management Systems</b><span>School, hospital, shop aur office ke liye custom management software.</span>
+        </div>
+        <div class="spec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+          <b>ERP Systems</b><span>Sales, stock, accounts aur staff — sab kuch ek hi system mein.</span>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-grad" href="#projects">View Live Projects</a>
+        <a class="btn btn-ghost" href="#enquiry">Start Your Project</a>
+      </div>
+
+      <div class="hero-contact">
+        <a class="contact-pill" href="mailto:si3099532574@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+          si3099532574@gmail.com
+        </a>
+        <a class="contact-pill" href="tel:+923099532574">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          0309 9532574
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Our Work</p>
+        <h2>Live projects, <span class="grad">real results</span></h2>
+        <p class="lead">Ye projects ban chuke hain aur live hain. Har project khol kar khud dekh sakte hain.</p>
+      </div>
+
+      <div class="projects">
+        <article class="card featured">
+          <div class="visual v-perfume">
+            <span class="live-badge"><i></i> Live</span>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><i></i><i></i><i></i></div>
+              <div class="mock-line grad"></div>
+              <div class="mock-line w60"></div>
+              <div class="mock-line w40"></div>
+              <div class="mock-row"><div class="mock-box hot"></div><div class="mock-box"></div><div class="mock-box"></div></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>ZR Perfume — 3D Website</h3>
+            <p>Luxury perfume brand ki website jismein bottle real-time 3D mein ghoomti hai. Teen fragrances, size selector aur working cart ke saath — premium dark design mein.</p>
+            <div class="tags"><span class="tag">3D Website</span><span class="tag">E-commerce</span><span class="tag">Luxury Brand</span></div>
+            <div class="card-actions">
+              <a class="btn btn-grad btn-sm" href="https://zr-perfume-3d-website.vercel.app/" target="_blank" rel="noopener">View Live Site ↗</a>
+              <span class="url">zr-perfume-3d-website.vercel.app</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="visual v-textile">
+            <span class="live-badge"><i></i> Live</span>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><i></i><i></i><i></i></div>
+              <div class="mock-line grad"></div>
+              <div class="mock-line w60"></div>
+              <div class="mock-row"><div class="mock-box"></div><div class="mock-box hot"></div><div class="mock-box"></div></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>ZR Home Textile Store</h3>
+            <p>Home textile ka online store — bedsheets, comforter sets, bridal sets aur sofa covers ke saath, asaan shopping experience ke liye design kiya gaya.</p>
+            <div class="tags"><span class="tag">Online Store</span><span class="tag">E-commerce</span></div>
+            <div class="card-actions">
+              <a class="btn btn-grad btn-sm" href="https://zr-home-textile-store.vercel.app/" target="_blank" rel="noopener">View Live Site ↗</a>
+              <span class="url">zr-home-textile-store.vercel.app</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="visual v-estate">
+            <span class="live-badge"><i></i> Live</span>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><i></i><i></i><i></i></div>
+              <div class="mock-line grad"></div>
+              <div class="mock-line w40"></div>
+              <div class="mock-row"><div class="mock-box hot"></div><div class="mock-box"></div></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>ZR Real Estate</h3>
+            <p>Professional real-estate website — properties ko saaf, bharosay walay andaaz mein pesh karne ke liye, sirf ZR branding ke saath.</p>
+            <div class="tags"><span class="tag">Business Website</span><span class="tag">Real Estate</span></div>
+            <div class="card-actions">
+              <a class="btn btn-grad btn-sm" href="https://zr-real-estate-website-lnbt.vercel.app/" target="_blank" rel="noopener">View Live Site ↗</a>
+              <span class="url">zr-real-estate-website-lnbt.vercel.app</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="visual v-brand"><span class="big-mark" aria-hidden="true">ZR <em>TECH</em></span></div>
+          <div class="card-body">
+            <h3>ZR Tech — Logo &amp; Brand Kit</h3>
+            <p>ZR Tech ki apni pehchan: logo concepts, dark aur light variations, colour options aur download-ready SVG/PNG files ke saath mukammal brand kit.</p>
+            <div class="tags"><span class="tag">Logo Design</span><span class="tag">Brand Identity</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="visual v-traders"><span class="big-mark" aria-hidden="true">ZR</span></div>
+          <div class="card-body">
+            <h3>ZR Traders — Logo</h3>
+            <p>Pamphlets aur print ke liye navy aur gold primary logo, icon, white aur black-and-white versions ke saath.</p>
+            <div class="tags"><span class="tag">Logo Design</span><span class="tag">Print Ready</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="coming">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Coming Next</p>
+        <h2>Agay banne walay <span class="grad">projects</span></h2>
+        <p class="lead">Ye boxes tayyar hain. Jaise jaise hum naye systems banayenge, woh yahan live projects mein shamil hote jayenge.</p>
+      </div>
+      <div class="soon-grid">
+        <div class="soon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+          <h3>School Management System</h3><p>Students, fees, attendance aur results — school ka poora nizam ek system mein.</p>
+          <span class="soon-badge">Coming Soon</span>
+        </div>
+        <div class="soon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M12 9v6M9 12h6"/></svg>
+          <h3>Hospital / Clinic System</h3><p>Patients, appointments aur billing ke liye asaan aur mehfooz system.</p>
+          <span class="soon-badge">Coming Soon</span>
+        </div>
+        <div class="soon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+          <h3>POS / Billing System</h3><p>Shops ke liye tez billing, stock aur daily sales reports.</p>
+          <span class="soon-badge">Coming Soon</span>
+        </div>
+        <div class="soon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v8M3.5 3v4a2.5 2.5 0 0 0 5 0V3M6 11v10M17 3c-2 0-3 3-3 6 0 2.4 1.2 4 3 4v8M17 3v10"/></svg>
+          <h3>Restaurant Management</h3><p>Orders, tables, kitchen aur billing — restaurant ka complete system.</p>
+          <span class="soon-badge">Coming Soon</span>
+        </div>
+        <div class="soon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+          <h3>SaaS Dashboard</h3><p>Cloud-based software dashboard, subscriptions aur reports ke saath.</p>
+          <span class="soon-badge">Coming Soon</span>
+        </div>
+        <div class="soon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+          <h3>Mobile App</h3><p>Aap ke business ke liye Android aur iPhone par chalne wali app.</p>
+          <span class="soon-badge">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Services</p>
+        <h2>Kya kya <span class="grad">bana kar dete hain</span></h2>
+        <p class="lead">Teen cheezein hamari specialty hain — baqi services unhi ko mukammal karti hain.</p>
+      </div>
+      <div class="services">
+        <div class="service core"><span class="core-tag">Specialty</span><span class="num">01</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M9 21h6M12 18v3"/></svg>
+          <h3>Websites</h3><p>Har business ke liye professional website jo customers ko mutasir kare.</p>
+          <ul><li>Business &amp; company websites</li><li>Online stores (e-commerce)</li><li>Mobile-friendly, tez loading</li></ul>
+        </div>
+        <div class="service core"><span class="core-tag">Specialty</span><span class="num">02</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          <h3>Management Systems</h3><p>Aap ke kaam ke tareeqay ke mutabiq custom software.</p>
+          <ul><li>School, hospital, shop systems</li><li>Records, reports aur search</li><li>Asaan istemal, training ke saath</li></ul>
+        </div>
+        <div class="service core"><span class="core-tag">Specialty</span><span class="num">03</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+          <h3>ERP Systems</h3><p>Poora business ek hi system se chalayen.</p>
+          <ul><li>Sales, stock aur accounts</li><li>Staff aur payroll</li><li>Live reports aur dashboard</li></ul>
+        </div>
+        <div class="service"><span class="num">04</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16l-1.5 9h-13z"/><path d="M4 7L3 3H1.5M8 20a1.6 1.6 0 1 0 0-.01M17 20a1.6 1.6 0 1 0 0-.01"/></svg>
+          <h3>Online Stores</h3><p>Products, cart aur orders ke saath mukammal online dukaan.</p>
+          <ul><li>Product catalogue</li><li>Cart aur checkout</li><li>Order management</li></ul>
+        </div>
+        <div class="service"><span class="num">05</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+          <h3>Mobile Apps</h3><p>Customers aur staff ke liye asaan mobile apps.</p>
+          <ul><li>Android &amp; iPhone</li><li>Website se connected</li><li>Saaf aur tez interface</li></ul>
+        </div>
+        <div class="service"><span class="num">06</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/></svg>
+          <h3>Logo &amp; Brand Identity</h3><p>Logo se le kar colours tak, har cheez professional.</p>
+          <ul><li>Logo concepts</li><li>Dark / light versions</li><li>Print aur web files</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Process</p>
+        <h2>Kaam kis tarah <span class="grad">hota hai</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Baat cheet</h3><p>Pehle aap ki zaroorat samajhte hain — kya banana hai, kis ke liye, aur kya kya features chahiyein.</p></div>
+        <div class="step"><div class="n">2</div><h3>Design</h3><p>Logo, colours aur screens ka design tayyar kar ke aap ko dikhate hain, pasand aane par aage barhte hain.</p></div>
+        <div class="step"><div class="n">3</div><h3>Development</h3><p>Website ya system banaya jata hai aur har cheez achi tarah test ki jati hai.</p></div>
+        <div class="step"><div class="n">4</div><h3>Launch &amp; Support</h3><p>Project live kar ke dete hain, istemal samjhate hain aur baad mein bhi madad ke liye mojood rehte hain.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">About ZR Tech</p>
+        <h2>Professional kaam, <span class="grad">har project mein</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <p style="margin-top:0"><strong>ZR Tech</strong> ek software studio hai jo businesses ke liye <strong>websites, management systems aur ERP systems</strong> banata hai.</p>
+          <p>Hamara maqsad simple hai: logo se le kar har cheez professional ho, design khoobsurat ho, aur system istemal mein asaan ho — taake aap ka business online bhi acha lage aur andar se bhi achi tarah chale.</p>
+          <p>Upar diye gaye live projects hamare kaam ka saboot hain. Naye projects bhi isi portfolio mein judte jayenge.</p>
+          <div class="values">
+            <div class="value"><b>Professional UI</b><span>Bara, saaf aur parhne mein asaan design har screen par.</span></div>
+            <div class="value"><b>Mobile First</b><span>Har website phone par bhi utni hi achi dikhti hai.</span></div>
+            <div class="value"><b>Custom Systems</b><span>Ready-made nahi — aap ke kaam ke mutabiq banaya gaya.</span></div>
+            <div class="value"><b>Live Delivery</b><span>Project bana kar live kar ke dete hain, sirf files nahi.</span></div>
+          </div>
+        </div>
+
+        <div class="enquiry" id="enquiry">
+          <h3>Apna project shuru karen</h3>
+          <p>Direct email ya call kar ke rabta karen, ya neeche project ki qisam chun kar enquiry tayyar kar lein.</p>
+          <div class="enquiry-contact">
+            <a class="contact-row" href="mailto:si3099532574@gmail.com">
+              <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+              <span><small>Email</small><b>si3099532574@gmail.com</b></span>
+            </a>
+            <a class="contact-row" href="tel:+923099532574">
+              <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+              <span><small>Phone</small><b>0309 9532574</b></span>
+            </a>
+          </div>
+          <div class="chips" role="group" aria-label="Project type">
+            <button type="button" class="chip" aria-pressed="true">Website</button>
+            <button type="button" class="chip" aria-pressed="false">Management System</button>
+            <button type="button" class="chip" aria-pressed="false">ERP System</button>
+            <button type="button" class="chip" aria-pressed="false">Online Store</button>
+            <button type="button" class="chip" aria-pressed="false">Mobile App</button>
+            <button type="button" class="chip" aria-pressed="false">Logo / Branding</button>
+          </div>
+          <label for="enquiryText" style="font-weight:800;font-size:15px;display:block;margin-bottom:9px">Project ki tafseel</label>
+          <textarea id="enquiryText" placeholder="Misal: Mujhe apni shop ke liye billing aur stock wala system chahiye…"></textarea>
+          <button type="button" class="btn btn-grad" id="copyBtn">Copy Enquiry</button>
+          <p class="copy-note" id="copyNote" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top" aria-label="ZR Tech home">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="img" aria-label="ZR"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g fill="none" stroke-width="6.5" stroke-linecap="butt" stroke-linejoin="bevel"><path d="M9 18h19L9 46h19" stroke="url(#lg2)"/><path d="M36 46V18h5.5a8 8 0 0 1 0 16H36" stroke="#fff"/><path d="M43 34L51 46" stroke="#fff"/></g></svg>
+          </span>
+          <span class="logo-text">ZR <em>TECH</em><small>SOFTWARE STUDIO</small></span>
+        </a>
+        <p>Websites, Management Systems aur ERP Systems — professional design ke saath, har business ke liye.</p>
+        <div class="foot-contact">
+          <a href="mailto:si3099532574@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+            si3099532574@gmail.com
+          </a>
+          <a href="tel:+923099532574">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            0309 9532574
+          </a>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#enquiry">Start a Project</a>
+      </nav>
+    </div>
+    <div class="copyright">
+      <span>© <span id="year">2026</span> ZR Tech. All rights reserved.</span>
+      <span>Websites · Management Systems · ERP Systems</span>
+    </div>
+  </footer>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var btnD=document.getElementById('btnDesktop'),btnM=document.getElementById('btnMobile');
+  function setMode(mobile){
+    document.body.classList.toggle('preview-mobile',mobile);
+    btnD.setAttribute('aria-pressed',String(!mobile));
+    btnM.setAttribute('aria-pressed',String(mobile));
+    if(mobile){document.getElementById('page').scrollTop=0;}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  btnD.addEventListener('click',function(){setMode(false);});
+  btnM.addEventListener('click',function(){setMode(true);});
+
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var selected='Website';
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      selected=chip.textContent.trim();
+    });
+  });
+
+  var note=document.getElementById('copyNote');
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var detail=document.getElementById('enquiryText').value.trim();
+    var text='Assalam-o-Alaikum ZR Tech,\nMujhe ek project banwana hai.\nProject type: '+selected+(detail?'\nTafseel: '+detail:'');
+    function done(){note.textContent='Enquiry copy ho gayi — ab jahan chahein paste kar ke bhej dein.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');done();}catch(e){note.textContent=text;}
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
