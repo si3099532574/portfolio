@@ -146,6 +146,9 @@ h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .traders-variants{display:flex;justify-content:center;gap:12px;margin-top:24px}
 .traders-variants span{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;font-size:19px;border:1.5px solid rgba(255,255,255,.3)}
 .tv-navy{background:#12233f;color:#e9c766}.tv-white{background:#fff;color:#12233f}.tv-black{background:#050505;color:#fff}
+.v-school{background:radial-gradient(560px 360px at 82% 8%,rgba(34,211,238,.38),transparent 62%),radial-gradient(520px 340px at 8% 96%,rgba(139,92,246,.5),transparent 62%),linear-gradient(145deg,#171233,#090914)}
+.dash-wrap{position:relative;z-index:2;width:min(92%,720px);padding:28px 0 42px}
+.dash-wrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 28px 44px rgba(0,0,0,.55))}
 .live-badge{position:absolute;z-index:3;top:16px;left:16px;display:inline-flex;align-items:center;gap:7px;background:rgba(6,30,22,.78);border:1px solid rgba(52,211,153,.55);
   color:#6ee7b7;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 13px;border-radius:999px;backdrop-filter:blur(8px)}
 .live-badge i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
@@ -423,6 +426,93 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
           </div>
         </article>
 
+        <article class="card featured">
+          <div class="visual v-school">
+            <div class="dash-wrap" role="img" aria-label="City School Management System ka dashboard — students, teachers, attendance, fees aur results ke saath">
+              <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="schGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+                  <linearGradient id="schBar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+                </defs>
+                <rect x="6" y="6" width="788" height="488" rx="24" fill="#10101e" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+                <rect x="6" y="6" width="788" height="52" rx="24" fill="#17172a"/>
+                <rect x="6" y="34" width="788" height="24" fill="#17172a"/>
+                <circle cx="38" cy="32" r="7" fill="#f87171"/><circle cx="62" cy="32" r="7" fill="#fbbf24"/><circle cx="86" cy="32" r="7" fill="#34d399"/>
+                <text x="116" y="40" font-family="Manrope,sans-serif" font-size="17" font-weight="700" fill="#a7a7c2">city-school-management</text>
+                <!-- Sidebar -->
+                <rect x="6" y="58" width="196" height="436" fill="#0c0c1a"/>
+                <rect x="24" y="82" width="44" height="44" rx="13" fill="url(#schGrad)"/>
+                <path d="M55 96a11 11 0 1 0 0 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+                <text x="76" y="103" font-family="Sora,sans-serif" font-size="18.5" font-weight="800" fill="#ffffff">City School</text>
+                <text x="76" y="124" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" letter-spacing="2" fill="#7c7c99">MANAGEMENT</text>
+                <g font-family="Manrope,sans-serif" font-size="16.5" font-weight="700">
+                  <rect x="22" y="152" width="164" height="42" rx="12" fill="url(#schGrad)"/>
+                  <text x="44" y="180" fill="#ffffff">▦&#160;&#160;Dashboard</text>
+                  <text x="44" y="226" fill="#c9c9e2">◉&#160;&#160;Students</text>
+                  <text x="44" y="268" fill="#c9c9e2">◉&#160;&#160;Teachers</text>
+                  <text x="44" y="310" fill="#c9c9e2">✓&#160;&#160;Attendance</text>
+                  <text x="44" y="352" fill="#c9c9e2">▤&#160;&#160;Fees</text>
+                  <text x="44" y="394" fill="#c9c9e2">★&#160;&#160;Results</text>
+                  <text x="44" y="436" fill="#c9c9e2">▦&#160;&#160;Classes</text>
+                </g>
+                <!-- Main -->
+                <text x="232" y="104" font-family="Sora,sans-serif" font-size="27" font-weight="800" fill="#ffffff">School Dashboard</text>
+                <text x="232" y="130" font-family="Manrope,sans-serif" font-size="15.5" fill="#a7a7c2">Students, teachers, attendance, fees aur results — ek hi jagah</text>
+                <g font-family="Manrope,sans-serif">
+                  <rect x="232" y="152" width="128" height="96" rx="16" fill="rgba(139,92,246,.16)" stroke="rgba(167,139,250,.5)"/>
+                  <text x="250" y="186" font-size="26" fill="#a78bfa">◉</text>
+                  <text x="250" y="216" font-size="15" font-weight="800" fill="#ffffff">Students</text>
+                  <text x="250" y="236" font-size="12.5" fill="#a7a7c2">Records &amp; classes</text>
+                  <rect x="374" y="152" width="128" height="96" rx="16" fill="rgba(99,102,241,.16)" stroke="rgba(129,140,248,.5)"/>
+                  <text x="392" y="186" font-size="26">✓</text>
+                  <text x="392" y="216" font-size="15" font-weight="800" fill="#ffffff">Attendance</text>
+                  <text x="392" y="236" font-size="12.5" fill="#a7a7c2">Rozana hazri</text>
+                  <rect x="516" y="152" width="128" height="96" rx="16" fill="rgba(34,211,238,.12)" stroke="rgba(103,232,249,.5)"/>
+                  <text x="534" y="186" font-size="26">▤</text>
+                  <text x="534" y="216" font-size="15" font-weight="800" fill="#ffffff">Fees</text>
+                  <text x="534" y="236" font-size="12.5" fill="#a7a7c2">Receipts &amp; dues</text>
+                  <rect x="658" y="152" width="112" height="96" rx="16" fill="rgba(52,211,153,.12)" stroke="rgba(110,231,183,.5)"/>
+                  <text x="676" y="186" font-size="26">★</text>
+                  <text x="676" y="216" font-size="15" font-weight="800" fill="#ffffff">Results</text>
+                  <text x="676" y="236" font-size="12.5" fill="#a7a7c2">Report cards</text>
+                </g>
+                <!-- Attendance chart -->
+                <rect x="232" y="268" width="330" height="202" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>
+                <text x="254" y="300" font-family="Sora,sans-serif" font-size="16.5" font-weight="700" fill="#ffffff">Weekly Attendance</text>
+                <g fill="url(#schBar)">
+                  <rect x="262" y="356" width="34" height="72" rx="7"/>
+                  <rect x="316" y="336" width="34" height="92" rx="7"/>
+                  <rect x="370" y="366" width="34" height="62" rx="7"/>
+                  <rect x="424" y="326" width="34" height="102" rx="7"/>
+                  <rect x="478" y="346" width="34" height="82" rx="7"/>
+                </g>
+                <g font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="#7c7c99" text-anchor="middle">
+                  <text x="279" y="452">Mon</text><text x="333" y="452">Tue</text><text x="387" y="452">Wed</text><text x="441" y="452">Thu</text><text x="495" y="452">Fri</text>
+                </g>
+                <!-- Activity -->
+                <rect x="578" y="268" width="192" height="202" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>
+                <text x="598" y="300" font-family="Sora,sans-serif" font-size="16.5" font-weight="700" fill="#ffffff">Today</text>
+                <g font-family="Manrope,sans-serif" font-size="14" font-weight="700" fill="#e6e6f5">
+                  <circle cx="608" cy="330" r="6" fill="#34d399"/><text x="626" y="336">Attendance marked</text>
+                  <circle cx="608" cy="372" r="6" fill="#22d3ee"/><text x="626" y="378">Fee receipt issued</text>
+                  <circle cx="608" cy="414" r="6" fill="#a78bfa"/><text x="626" y="420">Results published</text>
+                </g>
+              </svg>
+            </div>
+            <span class="live-badge"><i></i> Live</span>
+            <span class="visual-label">Students · Attendance · Fees · Results</span>
+          </div>
+          <div class="card-body">
+            <h3>City School Management System</h3>
+            <p>City School ke liye complete school management system — students aur teachers ke records, rozana attendance, fees aur results, sab kuch ek hi asaan dashboard mein.</p>
+            <div class="tags"><span class="tag">Management System</span><span class="tag">School Software</span><span class="tag">Dashboard</span></div>
+            <div class="card-actions">
+              <a class="btn btn-grad btn-sm" href="https://sites.google.com/view/nexgenschoolmanagementsystem/full-page-embed" target="_blank" rel="noopener">View Live Site ↗</a>
+              <span class="url">sites.google.com/view/nexgenschoolmanagementsystem</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card">
           <div class="visual v-brand">
             <div class="brand-board" role="img" aria-label="ZR Tech ka logo aur brand colours">
@@ -475,11 +565,6 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
         <p class="lead">Ye boxes tayyar hain. Jaise jaise hum naye systems banayenge, woh yahan live projects mein shamil hote jayenge.</p>
       </div>
       <div class="soon-grid">
-        <div class="soon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
-          <h3>School Management System</h3><p>Students, fees, attendance aur results — school ka poora nizam ek system mein.</p>
-          <span class="soon-badge">Coming Soon</span>
-        </div>
         <div class="soon">
           <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M12 9v6M9 12h6"/></svg>
           <h3>Hospital / Clinic System</h3><p>Patients, appointments aur billing ke liye asaan aur mehfooz system.</p>
