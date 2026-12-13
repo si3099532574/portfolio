@@ -29,32 +29,12 @@ a{color:inherit}
 button{font:inherit;cursor:pointer;min-height:40px}
 ::selection{background:rgba(139,92,246,.55)}
 
-/* ---------- Preview toggle bar ---------- */
-.preview-bar{position:sticky;top:0;z-index:80;height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:nowrap;
-  padding:8px clamp(14px,3vw,34px);background:rgba(8,8,15,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.preview-bar .pb-label{font-family:"Sora",sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
-.pb-dot{width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(34,211,238,.9)}
-.pb-label small{display:block;font-family:"Manrope",sans-serif;font-weight:600;color:var(--faint);font-size:12.5px;line-height:1.3}
-.toggle{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
-.toggle button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:15px;padding:8px 20px;border-radius:999px;display:flex;align-items:center;gap:8px;transition:.25s}
-.toggle button svg{width:17px;height:17px;flex:none}
-.toggle button[aria-pressed="true"]{background:var(--grad);color:#fff;box-shadow:0 6px 22px rgba(99,102,241,.5)}
-.toggle button:focus-visible,a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-
-/* ---------- Stage / phone frame ---------- */
+/* ---------- Stage ---------- */
 .stage{transition:.35s}
 .page{container-type:inline-size;container-name:page;background:var(--bg);position:relative;margin:0 auto;width:100%}
-body.preview-mobile{background:radial-gradient(900px 600px at 50% -80px,rgba(139,92,246,.28),transparent 65%),#05050a}
-body.preview-mobile .stage{padding:30px 12px 56px}
-body.preview-mobile .page{width:min(392px,96vw);height:min(800px,calc(100dvh - 150px));min-height:560px;overflow-y:auto;overflow-x:hidden;
-  border:11px solid #1b1b28;border-radius:48px;box-shadow:0 40px 100px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.14),0 0 70px rgba(99,102,241,.35);scrollbar-width:thin}
-body.preview-mobile .page::before{content:"";display:block;width:112px;height:24px;margin:12px auto 2px;background:#000;border-radius:999px;pointer-events:none}
-body.preview-mobile .site-header{top:0}
-.phone-hint{display:none;text-align:center;color:var(--muted);font-size:14.5px;font-weight:600;padding:0 16px 8px}
-body.preview-mobile .phone-hint{display:block}
 
 /* ---------- Header ---------- */
-.site-header{position:sticky;top:64px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;
+.site-header{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;
   padding:14px clamp(18px,4.5vw,56px);background:rgba(8,8,15,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
 .logo{display:flex;align-items:center;gap:13px;text-decoration:none;min-height:44px}
 .logo-mark{width:46px;height:46px;flex:none;border-radius:13px;background:linear-gradient(145deg,rgba(139,92,246,.25),rgba(34,211,238,.18));border:1px solid rgba(167,139,250,.45);display:grid;place-items:center;box-shadow:0 0 26px rgba(99,102,241,.35)}
@@ -147,6 +127,7 @@ h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .traders-variants span{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;font-size:19px;border:1.5px solid rgba(255,255,255,.3)}
 .tv-navy{background:#12233f;color:#e9c766}.tv-white{background:#fff;color:#12233f}.tv-black{background:#050505;color:#fff}
 .v-school{background:radial-gradient(560px 360px at 82% 8%,rgba(34,211,238,.38),transparent 62%),radial-gradient(520px 340px at 8% 96%,rgba(139,92,246,.5),transparent 62%),linear-gradient(145deg,#171233,#090914)}
+.v-group{background:radial-gradient(560px 360px at 14% 6%,rgba(52,211,153,.34),transparent 62%),radial-gradient(560px 380px at 88% 96%,rgba(34,211,238,.36),transparent 62%),linear-gradient(150deg,#0b2a2e,#08131f 72%)}
 .dash-wrap{position:relative;z-index:2;width:min(92%,720px);padding:28px 0 42px}
 .dash-wrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 28px 44px rgba(0,0,0,.55))}
 .live-badge{position:absolute;z-index:3;top:16px;left:16px;display:inline-flex;align-items:center;gap:7px;background:rgba(6,30,22,.78);border:1px solid rgba(52,211,153,.55);
@@ -279,10 +260,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
   section{padding-left:18px;padding-right:18px}
 }
 @media (max-width:560px){
-  .preview-bar{height:58px;padding:7px 12px;justify-content:center}
-  .preview-bar .pb-label{display:none}
   .toggle button{padding:7px 12px;font-size:13.5px;min-height:38px;gap:6px}
-  .site-header{top:58px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -293,20 +271,6 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
 </head>
 <body>
 
-<div class="preview-bar">
-  <div class="pb-label"><span class="pb-dot"></span><span>ZR Tech — Sample 3<small>Desktop ya Mobile, dono mein dekh lein</small></span></div>
-  <div class="toggle" role="group" aria-label="Preview mode">
-    <button type="button" id="btnDesktop" aria-pressed="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>
-      Desktop
-    </button>
-    <button type="button" id="btnMobile" aria-pressed="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-      Mobile
-    </button>
-  </div>
-</div>
-<p class="phone-hint" style="margin-top:22px">Ye mobile par bilkul aisi dikhegi — phone ke andar scroll kar ke poori dekh lein.</p>
 
 <div class="stage">
 <div class="page" id="page">
@@ -509,6 +473,89 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
             <div class="card-actions">
               <a class="btn btn-grad btn-sm" href="https://sites.google.com/view/nexgenschoolmanagementsystem/full-page-embed" target="_blank" rel="noopener">View Live Site ↗</a>
               <span class="url">sites.google.com/view/nexgenschoolmanagementsystem</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card featured" data-category="management-system">
+          <div class="visual v-group">
+            <div class="dash-wrap" role="img" aria-label="ZR Group of Schools ka mobile parent app — outstanding fees, attendance, homework aur results cards ke saath">
+              <svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="grpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5a4"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+                  <linearGradient id="grpHead" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+                </defs>
+                <!-- Floating side cards -->
+                <g font-family="Manrope,sans-serif">
+                  <rect x="34" y="86" width="202" height="118" rx="20" fill="#ffffff" opacity=".97"/>
+                  <circle cx="72" cy="124" r="20" fill="#fef3c7"/><text x="72" y="132" font-size="20" text-anchor="middle">▤</text>
+                  <text x="104" y="120" font-size="17" font-weight="800" fill="#14213d">Fees</text>
+                  <text x="104" y="142" font-size="13" fill="#64748b">Dues &amp; receipts</text>
+                  <rect x="56" y="162" width="158" height="12" rx="6" fill="#e2e8f0"/><rect x="56" y="162" width="104" height="12" rx="6" fill="#f59e0b"/>
+                  <rect x="34" y="308" width="202" height="118" rx="20" fill="#ffffff" opacity=".97"/>
+                  <circle cx="92" cy="367" r="34" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+                  <circle cx="92" cy="367" r="34" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-dasharray="178 214" transform="rotate(-90 92 367)"/>
+                  <text x="92" y="374" font-size="17" font-weight="800" fill="#14213d" text-anchor="middle">✓</text>
+                  <text x="140" y="360" font-size="17" font-weight="800" fill="#14213d">Attendance</text>
+                  <text x="140" y="384" font-size="13" fill="#64748b">Rozana hazri</text>
+                  <rect x="564" y="86" width="202" height="118" rx="20" fill="#ffffff" opacity=".97"/>
+                  <circle cx="602" cy="124" r="20" fill="#dbeafe"/><text x="602" y="132" font-size="19" text-anchor="middle">✎</text>
+                  <text x="634" y="120" font-size="17" font-weight="800" fill="#14213d">Homework</text>
+                  <text x="634" y="142" font-size="13" fill="#64748b">Subject wise</text>
+                  <rect x="586" y="160" width="158" height="11" rx="5.5" fill="#e2e8f0"/><rect x="586" y="180" width="116" height="11" rx="5.5" fill="#bfdbfe"/>
+                  <rect x="564" y="308" width="202" height="118" rx="20" fill="#ffffff" opacity=".97"/>
+                  <circle cx="602" cy="346" r="20" fill="#ede9fe"/><text x="602" y="354" font-size="19" text-anchor="middle">★</text>
+                  <text x="634" y="342" font-size="17" font-weight="800" fill="#14213d">Results</text>
+                  <text x="634" y="364" font-size="13" fill="#64748b">Exam date sheet</text>
+                  <g fill="url(#grpGrad)"><rect x="590" y="392" width="22" height="18" rx="5"/><rect x="624" y="382" width="22" height="28" rx="5"/><rect x="658" y="374" width="22" height="36" rx="5"/><rect x="692" y="386" width="22" height="24" rx="5"/></g>
+                </g>
+                <!-- Phone: parent app -->
+                <rect x="262" y="10" width="276" height="500" rx="40" fill="#111827"/>
+                <rect x="272" y="20" width="256" height="480" rx="32" fill="#f4f7fb"/>
+                <path d="M272 52a32 32 0 0 1 32-32h192a32 32 0 0 1 32 32v58H272z" fill="url(#grpHead)"/>
+                <rect x="356" y="30" width="88" height="18" rx="9" fill="#0b1220"/>
+                <circle cx="306" cy="82" r="19" fill="#ffffff" opacity=".22"/>
+                <text x="306" y="90" font-family="Sora,sans-serif" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">ZR</text>
+                <text x="334" y="80" font-family="Sora,sans-serif" font-size="17.5" font-weight="800" fill="#ffffff">ZR Group of Schools</text>
+                <text x="334" y="100" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#bae6fd">SCHOOL MANAGEMENT SYSTEM</text>
+                <g font-family="Manrope,sans-serif">
+                  <rect x="290" y="126" width="220" height="92" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+                  <text x="308" y="152" font-size="12" font-weight="800" letter-spacing="1.2" fill="#b45309">OUTSTANDING FEES</text>
+                  <text x="308" y="180" font-size="19" font-weight="800" fill="#14213d">Fees due hain</text>
+                  <rect x="308" y="190" width="86" height="20" rx="10" fill="#f59e0b"/>
+                  <text x="351" y="204" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">View Fees</text>
+                  <rect x="290" y="232" width="104" height="104" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+                  <circle cx="342" cy="272" r="25" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+                  <circle cx="342" cy="272" r="25" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="128 157" transform="rotate(-90 342 272)"/>
+                  <text x="342" y="278" font-size="15" font-weight="800" fill="#14213d" text-anchor="middle">✓</text>
+                  <text x="342" y="322" font-size="13.5" font-weight="800" fill="#14213d" text-anchor="middle">Attendance</text>
+                  <rect x="406" y="232" width="104" height="104" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+                  <text x="458" y="282" font-size="30" text-anchor="middle">✎</text>
+                  <text x="458" y="322" font-size="13.5" font-weight="800" fill="#14213d" text-anchor="middle">Homework</text>
+                  <rect x="290" y="350" width="220" height="66" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+                  <circle cx="318" cy="383" r="16" fill="#ede9fe"/><text x="318" y="390" font-size="15" text-anchor="middle">★</text>
+                  <text x="344" y="378" font-size="14.5" font-weight="800" fill="#14213d">Exam Date Sheet</text>
+                  <text x="344" y="398" font-size="12" fill="#64748b">Results &amp; timetable</text>
+                </g>
+                <rect x="272" y="432" width="256" height="68" fill="#ffffff"/>
+                <g font-family="Manrope,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                  <text x="308" y="458" font-size="17" fill="#0f766e">▦</text><text x="308" y="480" fill="#0f766e">Home</text>
+                  <text x="372" y="458" font-size="17" fill="#64748b">▤</text><text x="372" y="480" fill="#64748b">Fees</text>
+                  <text x="436" y="458" font-size="17" fill="#64748b">✓</text><text x="436" y="480" fill="#64748b">Attendance</text>
+                  <text x="494" y="458" font-size="17" fill="#64748b">★</text><text x="494" y="480" fill="#64748b">Results</text>
+                </g>
+              </svg>
+            </div>
+            <span class="live-badge"><i></i> Live</span>
+            <span class="visual-label">Fees · Attendance · Homework</span>
+          </div>
+          <div class="card-body">
+            <h3>ZR Group of Schools</h3>
+            <p><strong style="color:#fff">School Management System by ZR Tech</strong> — parents ke liye mobile app jaisa asaan design. Outstanding fees, attendance, timetable, results, subjects, homework aur leave, sab kuch ek hi jagah, laptop aur mobile dono par.</p>
+            <div class="tags"><span class="tag">Management System</span><span class="tag">School Software</span><span class="tag">Parent App</span></div>
+            <div class="card-actions">
+              <a class="btn btn-grad btn-sm" href="https://zr-group-of-schools.vercel.app/" target="_blank" rel="noopener">View Live Site ↗</a>
+              <span class="url">zr-group-of-schools.vercel.app</span>
             </div>
           </div>
         </article>
@@ -740,16 +787,6 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
 
 <script>
 (function(){
-  var btnD=document.getElementById('btnDesktop'),btnM=document.getElementById('btnMobile');
-  function setMode(mobile){
-    document.body.classList.toggle('preview-mobile',mobile);
-    btnD.setAttribute('aria-pressed',String(!mobile));
-    btnM.setAttribute('aria-pressed',String(mobile));
-    if(mobile){document.getElementById('page').scrollTop=0;}
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  btnD.addEventListener('click',function(){setMode(false);});
-  btnM.addEventListener('click',function(){setMode(true);});
 
   var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var selected='Website';
