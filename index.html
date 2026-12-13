@@ -29,8 +29,12 @@ a{color:inherit}
 button{font:inherit;cursor:pointer;min-height:40px}
 ::selection{background:rgba(139,92,246,.55)}
 
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+/* ---------- Stage / phone frame ---------- */
 .stage{transition:.35s}
 .page{container-type:inline-size;container-name:page;background:var(--bg);position:relative;margin:0 auto;width:100%}
+
 /* ---------- Header ---------- */
 .site-header{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;
   padding:14px clamp(18px,4.5vw,56px);background:rgba(8,8,15,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
@@ -127,6 +131,7 @@ h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .v-school{background:radial-gradient(560px 360px at 82% 8%,rgba(34,211,238,.38),transparent 62%),radial-gradient(520px 340px at 8% 96%,rgba(139,92,246,.5),transparent 62%),linear-gradient(145deg,#171233,#090914)}
 .v-group{background:radial-gradient(560px 360px at 14% 6%,rgba(52,211,153,.34),transparent 62%),radial-gradient(560px 380px at 88% 96%,rgba(34,211,238,.36),transparent 62%),linear-gradient(150deg,#0b2a2e,#08131f 72%)}
 .v-hospital{background:radial-gradient(560px 360px at 86% 6%,rgba(45,212,191,.42),transparent 62%),radial-gradient(540px 380px at 8% 98%,rgba(59,130,246,.42),transparent 62%),linear-gradient(150deg,#0a2e3a,#08131f 72%)}
+.v-pos{background:radial-gradient(560px 360px at 88% 4%,rgba(249,115,22,.38),transparent 62%),radial-gradient(560px 380px at 6% 98%,rgba(34,197,94,.42),transparent 62%),linear-gradient(150deg,#0b2e1f,#08131f 72%)}
 .dash-wrap{position:relative;z-index:2;width:min(92%,720px);padding:28px 0 42px}
 .dash-wrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 28px 44px rgba(0,0,0,.55))}
 .live-badge{position:absolute;z-index:3;top:16px;left:16px;display:inline-flex;align-items:center;gap:7px;background:rgba(6,30,22,.78);border:1px solid rgba(52,211,153,.55);
@@ -266,6 +271,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
 </style>
 </head>
 <body>
+
 
 <div class="stage">
 <div class="page" id="page">
@@ -643,6 +649,102 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
           </div>
         </article>
 
+        <article class="card featured" data-category="management-system">
+          <div class="visual v-pos">
+            <div class="dash-wrap" role="img" aria-label="FreshMart POS checkout screen with products, current bill, total and checkout button">
+              <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="posGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+                  <linearGradient id="posHead" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#166534"/></linearGradient>
+                </defs>
+                <rect x="6" y="6" width="788" height="488" rx="24" fill="#0d1a13" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+                <rect x="6" y="6" width="788" height="52" rx="24" fill="#12241a"/>
+                <rect x="6" y="34" width="788" height="24" fill="#12241a"/>
+                <circle cx="38" cy="32" r="7" fill="#f87171"/><circle cx="62" cy="32" r="7" fill="#fbbf24"/><circle cx="86" cy="32" r="7" fill="#34d399"/>
+                <text x="116" y="40" font-family="Manrope,sans-serif" font-size="17" font-weight="700" fill="#a7c2b2">freshmart-pos</text>
+                <!-- POS header -->
+                <rect x="26" y="74" width="748" height="62" rx="18" fill="url(#posHead)"/>
+                <rect x="44" y="88" width="34" height="34" rx="10" fill="#ffffff"/>
+                <path d="M52 98h4l3 12h11l3-8H58" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="61" cy="115" r="2.4" fill="#f97316"/><circle cx="70" cy="115" r="2.4" fill="#f97316"/>
+                <text x="90" y="102" font-family="Sora,sans-serif" font-size="21" font-weight="800" fill="#ffffff">FreshMart</text>
+                <text x="90" y="122" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" letter-spacing="2" fill="#bbf7d0">POS &amp; BILLING SYSTEM</text>
+                <g font-family="Manrope,sans-serif" font-size="13.5" font-weight="800">
+                  <rect x="470" y="90" width="86" height="30" rx="15" fill="#ffffff"/><text x="513" y="110" fill="#14532d" text-anchor="middle">Checkout</text>
+                  <text x="594" y="110" fill="#d1fae5" text-anchor="middle">Products</text>
+                  <text x="678" y="110" fill="#d1fae5" text-anchor="middle">Reports</text>
+                </g>
+                <!-- Search -->
+                <rect x="26" y="152" width="462" height="42" rx="14" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/>
+                <circle cx="52" cy="173" r="8" fill="none" stroke="#86efac" stroke-width="3"/><path d="M58 179l7 7" stroke="#86efac" stroke-width="3" stroke-linecap="round"/>
+                <text x="76" y="179" font-family="Manrope,sans-serif" font-size="15" font-weight="600" fill="#a7c2b2">Search or scan product…</text>
+                <!-- Product tiles -->
+                <g font-family="Manrope,sans-serif">
+                  <rect x="26" y="210" width="146" height="118" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(134,239,172,.4)"/>
+                  <rect x="74" y="226" width="34" height="44" rx="7" fill="#e0f2fe"/><rect x="84" y="218" width="14" height="10" rx="3" fill="#38bdf8"/>
+                  <text x="99" y="296" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">Milk</text>
+                  <text x="99" y="316" font-size="13.5" font-weight="700" fill="#86efac" text-anchor="middle">Rs. 220</text>
+
+                  <rect x="184" y="210" width="146" height="118" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(253,186,116,.45)"/>
+                  <ellipse cx="257" cy="250" rx="34" ry="22" fill="#f59e0b"/><path d="M236 240q7 8 0 16M257 236q7 10 0 20M278 240q7 8 0 16" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+                  <text x="257" y="296" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">Bread</text>
+                  <text x="257" y="316" font-size="13.5" font-weight="700" fill="#fdba74" text-anchor="middle">Rs. 140</text>
+
+                  <rect x="342" y="210" width="146" height="118" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(253,224,71,.4)"/>
+                  <ellipse cx="392" cy="250" rx="17" ry="22" fill="#fef9c3"/><ellipse cx="424" cy="250" rx="17" ry="22" fill="#ffffff"/>
+                  <text x="415" y="296" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">Eggs</text>
+                  <text x="415" y="316" font-size="13.5" font-weight="700" fill="#fde047" text-anchor="middle">Rs. 360</text>
+
+                  <rect x="26" y="342" width="146" height="118" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(252,165,165,.45)"/>
+                  <circle cx="99" cy="386" r="24" fill="#ef4444"/><path d="M99 364q2-12 14-14" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/><ellipse cx="112" cy="356" rx="10" ry="6" fill="#22c55e" transform="rotate(-24 112 356)"/>
+                  <text x="99" y="432" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">Apples</text>
+                  <text x="99" y="452" font-size="13.5" font-weight="700" fill="#fca5a5" text-anchor="middle">Rs. 480</text>
+
+                  <rect x="184" y="342" width="146" height="118" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(196,181,253,.45)"/>
+                  <rect x="232" y="362" width="50" height="48" rx="9" fill="#ede9fe"/><path d="M232 378h50" stroke="#8b5cf6" stroke-width="4"/>
+                  <text x="257" y="432" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">Rice</text>
+                  <text x="257" y="452" font-size="13.5" font-weight="700" fill="#c4b5fd" text-anchor="middle">Rs. 950</text>
+
+                  <rect x="342" y="342" width="146" height="118" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(253,186,116,.45)"/>
+                  <rect x="398" y="362" width="34" height="48" rx="8" fill="#ffedd5"/><rect x="398" y="362" width="34" height="16" rx="8" fill="#f97316"/><circle cx="415" cy="394" r="9" fill="#fb923c"/>
+                  <text x="415" y="432" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">Juice</text>
+                  <text x="415" y="452" font-size="13.5" font-weight="700" fill="#fdba74" text-anchor="middle">Rs. 180</text>
+                </g>
+                <!-- Bill / receipt -->
+                <rect x="504" y="152" width="270" height="308" rx="20" fill="#ffffff"/>
+                <text x="528" y="186" font-family="Sora,sans-serif" font-size="19" font-weight="800" fill="#14213d">Current Bill</text>
+                <rect x="680" y="166" width="70" height="26" rx="13" fill="#dcfce7"/>
+                <text x="715" y="184" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#15803d" text-anchor="middle">3 ITEMS</text>
+                <g font-family="Manrope,sans-serif" font-size="15" font-weight="700" fill="#334155">
+                  <text x="528" y="224">Milk × 2</text><text x="750" y="224" text-anchor="end">440</text>
+                  <text x="528" y="254">Bread × 1</text><text x="750" y="254" text-anchor="end">140</text>
+                  <text x="528" y="284">Eggs × 1</text><text x="750" y="284" text-anchor="end">360</text>
+                </g>
+                <path d="M528 304h222" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6 6"/>
+                <g font-family="Manrope,sans-serif">
+                  <text x="528" y="332" font-size="14.5" font-weight="700" fill="#64748b">Subtotal</text>
+                  <text x="750" y="332" font-size="14.5" font-weight="800" fill="#14213d" text-anchor="end">Rs. 940</text>
+                  <text x="528" y="368" font-family="Sora,sans-serif" font-size="17" font-weight="800" fill="#14213d">Total</text>
+                  <text x="750" y="372" font-family="Sora,sans-serif" font-size="24" font-weight="800" fill="#15803d" text-anchor="end">Rs. 940</text>
+                </g>
+                <rect x="528" y="388" width="222" height="48" rx="15" fill="url(#posGrad)"/>
+                <text x="639" y="418" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">Checkout →</text>
+              </svg>
+            </div>
+            <span class="live-badge"><i></i> Live</span>
+            <span class="visual-label">Billing · Stock · Sales Reports</span>
+          </div>
+          <div class="card-body">
+            <h3>FreshMart</h3>
+            <p><strong style="color:#fff">POS &amp; Billing System</strong> — a complete point-of-sale system for FreshMart with a fast billing counter, products and stock, sales history, customers, suppliers, expenses and reports, all in one clear and easy-to-use place.</p>
+            <div class="tags"><span class="tag">POS System</span><span class="tag">Billing &amp; Inventory</span><span class="tag">Retail Software</span></div>
+            <div class="card-actions">
+              <a class="btn btn-grad btn-sm" href="https://freshmart-pos-three.vercel.app/" target="_blank" rel="noopener">View Live Site ↗</a>
+              <span class="url">freshmart-pos-three.vercel.app</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card">
           <div class="visual v-brand">
             <div class="brand-board" role="img" aria-label="ZR Tech logo and brand colours">
@@ -695,11 +797,6 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
         <p class="lead">New systems are in development. As each one is completed, it will join the live projects above.</p>
       </div>
       <div class="soon-grid">
-        <div class="soon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
-          <h3>POS / Billing System</h3><p>Fast billing, inventory and daily sales reports for retail shops.</p>
-          <span class="soon-badge">Coming Soon</span>
-        </div>
         <div class="soon">
           <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v8M3.5 3v4a2.5 2.5 0 0 0 5 0V3M6 11v10M17 3c-2 0-3 3-3 6 0 2.4 1.2 4 3 4v8M17 3v10"/></svg>
           <h3>Restaurant Management</h3><p>Orders, tables, kitchen and billing — a complete restaurant system.</p>
