@@ -29,9 +29,7 @@ a{color:inherit}
 button{font:inherit;cursor:pointer;min-height:40px}
 ::selection{background:rgba(139,92,246,.55)}
 
-a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-
-/* ---------- Stage / phone frame ---------- */
+/* ---------- Stage ---------- */
 .stage{transition:.35s}
 .page{container-type:inline-size;container-name:page;background:var(--bg);position:relative;margin:0 auto;width:100%}
 
@@ -132,6 +130,7 @@ h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .v-group{background:radial-gradient(560px 360px at 14% 6%,rgba(52,211,153,.34),transparent 62%),radial-gradient(560px 380px at 88% 96%,rgba(34,211,238,.36),transparent 62%),linear-gradient(150deg,#0b2a2e,#08131f 72%)}
 .v-hospital{background:radial-gradient(560px 360px at 86% 6%,rgba(45,212,191,.42),transparent 62%),radial-gradient(540px 380px at 8% 98%,rgba(59,130,246,.42),transparent 62%),linear-gradient(150deg,#0a2e3a,#08131f 72%)}
 .v-pos{background:radial-gradient(560px 360px at 88% 4%,rgba(249,115,22,.38),transparent 62%),radial-gradient(560px 380px at 6% 98%,rgba(34,197,94,.42),transparent 62%),linear-gradient(150deg,#0b2e1f,#08131f 72%)}
+.v-restaurant{background:radial-gradient(560px 360px at 88% 4%,rgba(245,158,11,.40),transparent 62%),radial-gradient(560px 380px at 6% 98%,rgba(220,38,38,.36),transparent 62%),linear-gradient(150deg,#33120f,#140b12 72%)}
 .dash-wrap{position:relative;z-index:2;width:min(92%,720px);padding:28px 0 42px}
 .dash-wrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 28px 44px rgba(0,0,0,.55))}
 .live-badge{position:absolute;z-index:3;top:16px;left:16px;display:inline-flex;align-items:center;gap:7px;background:rgba(6,30,22,.78);border:1px solid rgba(52,211,153,.55);
@@ -147,7 +146,7 @@ h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .card-actions .url{font-size:13.5px;color:var(--faint);font-weight:600;word-break:break-all}
 
 /* Coming soon */
-.soon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.soon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .soon{background:rgba(255,255,255,.03);border:1.5px dashed rgba(167,139,250,.4);border-radius:var(--radius);padding:26px;transition:.3s}
 .soon:hover{border-color:rgba(34,211,238,.65);background:rgba(255,255,255,.05)}
 .soon svg{width:34px;height:34px;margin-bottom:14px}
@@ -745,6 +744,107 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
           </div>
         </article>
 
+        <article class="card featured" data-category="management-system">
+          <div class="visual v-restaurant">
+            <div class="dash-wrap" role="img" aria-label="Zaiqa Restaurant dashboard with orders, tables, kitchen, menu, billing, inventory, staff and reports">
+              <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="restGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+                </defs>
+                <rect x="6" y="6" width="788" height="488" rx="24" fill="#1c100e" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+                <rect x="6" y="6" width="788" height="52" rx="24" fill="#2a1712"/>
+                <rect x="6" y="34" width="788" height="24" fill="#2a1712"/>
+                <circle cx="38" cy="32" r="7" fill="#f87171"/><circle cx="62" cy="32" r="7" fill="#fbbf24"/><circle cx="86" cy="32" r="7" fill="#34d399"/>
+                <text x="116" y="40" font-family="Manrope,sans-serif" font-size="17" font-weight="700" fill="#d8bfae">zaiqa-restaurant</text>
+                <!-- Sidebar -->
+                <rect x="6" y="58" width="206" height="436" fill="#170d0b"/>
+                <rect x="24" y="80" width="46" height="46" rx="14" fill="url(#restGrad)"/>
+                <path d="M38 92v14M33 92v6a5 5 0 0 0 10 0v-6M38 106v12M55 92c-4 0-6 5-6 9 0 3.4 1.8 5.6 6 5.6V118" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="80" y="102" font-family="Sora,sans-serif" font-size="20" font-weight="800" fill="#ffffff">Zaiqa</text>
+                <text x="80" y="122" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.6" fill="#c9a68f">RESTAURANT</text>
+                <g font-family="Manrope,sans-serif" font-size="16" font-weight="700">
+                  <rect x="22" y="144" width="174" height="38" rx="12" fill="url(#restGrad)"/>
+                  <text x="42" y="169" fill="#ffffff">▦&#160;&#160;Dashboard</text>
+                  <text x="42" y="210" fill="#ecd9c8">▤&#160;&#160;Orders</text>
+                  <text x="42" y="246" fill="#ecd9c8">▭&#160;&#160;Tables</text>
+                  <text x="42" y="282" fill="#ecd9c8">♨&#160;&#160;Kitchen</text>
+                  <text x="42" y="318" fill="#ecd9c8">☰&#160;&#160;Menu</text>
+                  <text x="42" y="354" fill="#ecd9c8">▤&#160;&#160;Billing</text>
+                  <text x="42" y="390" fill="#ecd9c8">▦&#160;&#160;Inventory</text>
+                  <text x="42" y="426" fill="#ecd9c8">◉&#160;&#160;Staff</text>
+                  <text x="42" y="462" fill="#ecd9c8">▥&#160;&#160;Reports</text>
+                </g>
+                <!-- Main -->
+                <text x="238" y="104" font-family="Sora,sans-serif" font-size="27" font-weight="800" fill="#ffffff">Restaurant Dashboard</text>
+                <text x="238" y="130" font-family="Manrope,sans-serif" font-size="15.5" fill="#d8bfae">Orders, tables, kitchen and billing — all in one place</text>
+                <g font-family="Manrope,sans-serif">
+                  <rect x="238" y="150" width="128" height="96" rx="16" fill="rgba(245,158,11,.14)" stroke="rgba(251,191,36,.55)"/>
+                  <text x="256" y="184" font-size="26" fill="#fbbf24">▤</text>
+                  <text x="256" y="214" font-size="15" font-weight="800" fill="#ffffff">Orders</text>
+                  <text x="256" y="234" font-size="12.5" fill="#d8bfae">Live order queue</text>
+                  <rect x="380" y="150" width="128" height="96" rx="16" fill="rgba(220,38,38,.15)" stroke="rgba(248,113,113,.55)"/>
+                  <text x="398" y="184" font-size="26" fill="#f87171">▭</text>
+                  <text x="398" y="214" font-size="15" font-weight="800" fill="#ffffff">Tables</text>
+                  <text x="398" y="234" font-size="12.5" fill="#d8bfae">Table status</text>
+                  <rect x="522" y="150" width="128" height="96" rx="16" fill="rgba(249,115,22,.14)" stroke="rgba(253,186,116,.55)"/>
+                  <text x="540" y="184" font-size="26" fill="#fdba74">♨</text>
+                  <text x="540" y="214" font-size="15" font-weight="800" fill="#ffffff">Kitchen</text>
+                  <text x="540" y="234" font-size="12.5" fill="#d8bfae">Cooking queue</text>
+                  <rect x="664" y="150" width="106" height="96" rx="16" fill="rgba(52,211,153,.12)" stroke="rgba(110,231,183,.5)"/>
+                  <text x="682" y="184" font-size="26" fill="#6ee7b7">▤</text>
+                  <text x="682" y="214" font-size="15" font-weight="800" fill="#ffffff">Billing</text>
+                  <text x="682" y="234" font-size="12.5" fill="#d8bfae">Bills &amp; payments</text>
+                </g>
+                <!-- Live orders -->
+                <rect x="238" y="266" width="324" height="204" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>
+                <text x="260" y="298" font-family="Sora,sans-serif" font-size="16.5" font-weight="700" fill="#ffffff">Live Orders</text>
+                <g font-family="Manrope,sans-serif">
+                  <circle cx="270" cy="330" r="6" fill="#fbbf24"/>
+                  <text x="288" y="336" font-size="14.5" font-weight="700" fill="#f5e6d8">New order received</text>
+                  <rect x="448" y="316" width="92" height="26" rx="13" fill="rgba(251,191,36,.18)"/>
+                  <text x="494" y="334" font-size="11.5" font-weight="800" fill="#fcd34d" text-anchor="middle">NEW</text>
+                  <circle cx="270" cy="380" r="6" fill="#fb923c"/>
+                  <text x="288" y="386" font-size="14.5" font-weight="700" fill="#f5e6d8">Order in the kitchen</text>
+                  <rect x="428" y="366" width="112" height="26" rx="13" fill="rgba(251,146,60,.18)"/>
+                  <text x="484" y="384" font-size="11.5" font-weight="800" fill="#fdba74" text-anchor="middle">PREPARING</text>
+                  <circle cx="270" cy="430" r="6" fill="#34d399"/>
+                  <text x="288" y="436" font-size="14.5" font-weight="700" fill="#f5e6d8">Ready to serve</text>
+                  <rect x="448" y="416" width="92" height="26" rx="13" fill="rgba(52,211,153,.18)"/>
+                  <text x="494" y="434" font-size="11.5" font-weight="800" fill="#6ee7b7" text-anchor="middle">READY</text>
+                </g>
+                <!-- Tables -->
+                <rect x="578" y="266" width="192" height="204" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)"/>
+                <text x="598" y="298" font-family="Sora,sans-serif" font-size="16.5" font-weight="700" fill="#ffffff">Tables</text>
+                <g font-family="Manrope,sans-serif" text-anchor="middle">
+                  <rect x="598" y="316" width="72" height="58" rx="13" fill="rgba(245,158,11,.20)" stroke="rgba(251,191,36,.6)"/>
+                  <text x="634" y="343" font-size="16" font-weight="800" fill="#ffffff">T1</text>
+                  <text x="634" y="362" font-size="11" font-weight="700" fill="#fcd34d">Occupied</text>
+                  <rect x="682" y="316" width="72" height="58" rx="13" fill="rgba(52,211,153,.16)" stroke="rgba(110,231,183,.55)"/>
+                  <text x="718" y="343" font-size="16" font-weight="800" fill="#ffffff">T2</text>
+                  <text x="718" y="362" font-size="11" font-weight="700" fill="#6ee7b7">Available</text>
+                  <rect x="598" y="386" width="72" height="58" rx="13" fill="rgba(52,211,153,.16)" stroke="rgba(110,231,183,.55)"/>
+                  <text x="634" y="413" font-size="16" font-weight="800" fill="#ffffff">T3</text>
+                  <text x="634" y="432" font-size="11" font-weight="700" fill="#6ee7b7">Available</text>
+                  <rect x="682" y="386" width="72" height="58" rx="13" fill="rgba(139,92,246,.20)" stroke="rgba(167,139,250,.6)"/>
+                  <text x="718" y="413" font-size="16" font-weight="800" fill="#ffffff">T4</text>
+                  <text x="718" y="432" font-size="11" font-weight="700" fill="#c4b5fd">Reserved</text>
+                </g>
+              </svg>
+            </div>
+            <span class="live-badge"><i></i> Live</span>
+            <span class="visual-label">Orders · Tables · Kitchen · Billing</span>
+          </div>
+          <div class="card-body">
+            <h3>Zaiqa Restaurant</h3>
+            <p><strong style="color:#fff">Restaurant Management System</strong> — a complete system for Zaiqa Restaurant with dashboard, orders, tables, kitchen, menu, billing, inventory, staff and reports, all in one clear and easy-to-use place.</p>
+            <div class="tags"><span class="tag">Management System</span><span class="tag">Restaurant Software</span><span class="tag">Dashboard</span></div>
+            <div class="card-actions">
+              <a class="btn btn-grad btn-sm" href="https://zaiqa-restaurant-eosin.vercel.app/" target="_blank" rel="noopener">View Live Site ↗</a>
+              <span class="url">zaiqa-restaurant-eosin.vercel.app</span>
+            </div>
+          </div>
+        </article>
+
         <article class="card">
           <div class="visual v-brand">
             <div class="brand-board" role="img" aria-label="ZR Tech logo and brand colours">
@@ -797,11 +897,6 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
         <p class="lead">New systems are in development. As each one is completed, it will join the live projects above.</p>
       </div>
       <div class="soon-grid">
-        <div class="soon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v8M3.5 3v4a2.5 2.5 0 0 0 5 0V3M6 11v10M17 3c-2 0-3 3-3 6 0 2.4 1.2 4 3 4v8M17 3v10"/></svg>
-          <h3>Restaurant Management</h3><p>Orders, tables, kitchen and billing — a complete restaurant system.</p>
-          <span class="soon-badge">Coming Soon</span>
-        </div>
         <div class="soon">
           <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
           <h3>SaaS Dashboard</h3><p>A cloud-based software dashboard with subscriptions and reporting.</p>
