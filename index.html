@@ -132,6 +132,7 @@ h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .v-pos{background:radial-gradient(560px 360px at 88% 4%,rgba(249,115,22,.38),transparent 62%),radial-gradient(560px 380px at 6% 98%,rgba(34,197,94,.42),transparent 62%),linear-gradient(150deg,#0b2e1f,#08131f 72%)}
 .v-restaurant{background:radial-gradient(560px 360px at 88% 4%,rgba(245,158,11,.40),transparent 62%),radial-gradient(560px 380px at 6% 98%,rgba(220,38,38,.36),transparent 62%),linear-gradient(150deg,#33120f,#140b12 72%)}
 .v-recurra{background:radial-gradient(560px 360px at 88% 4%,rgba(163,230,53,.38),transparent 62%),radial-gradient(560px 380px at 6% 98%,rgba(16,185,129,.36),transparent 62%),linear-gradient(150deg,#06231a,#08131f 72%)}
+.v-homehelp{background:radial-gradient(560px 360px at 86% 6%,rgba(251,146,60,.42),transparent 62%),radial-gradient(540px 380px at 8% 98%,rgba(244,114,182,.30),transparent 62%),linear-gradient(150deg,#1b1035,#08131f 72%)}
 .dash-wrap{position:relative;z-index:2;width:min(92%,720px);padding:28px 0 42px}
 .dash-wrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 28px 44px rgba(0,0,0,.55))}
 .live-badge{position:absolute;z-index:3;top:16px;left:16px;display:inline-flex;align-items:center;gap:7px;background:rgba(6,30,22,.78);border:1px solid rgba(52,211,153,.55);
@@ -146,15 +147,6 @@ h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:tex
 .card-actions{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .card-actions .url{font-size:13.5px;color:var(--faint);font-weight:600;word-break:break-all}
 
-/* Coming soon */
-.soon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.soon{background:rgba(255,255,255,.03);border:1.5px dashed rgba(167,139,250,.4);border-radius:var(--radius);padding:26px;transition:.3s}
-.soon:hover{border-color:rgba(34,211,238,.65);background:rgba(255,255,255,.05)}
-.soon svg{width:34px;height:34px;margin-bottom:14px}
-.soon h3{font-size:19.5px;margin-bottom:7px}
-.soon p{color:var(--muted);font-size:15px}
-.soon .soon-badge{display:inline-block;margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
-  color:#fff;background:var(--grad);padding:6px 14px;border-radius:999px}
 
 /* Services */
 .alt{background:linear-gradient(180deg,rgba(139,92,246,.06),rgba(34,211,238,.04));border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
@@ -234,7 +226,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
 @container page (max-width:1020px){
   .services{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
-  .soon-grid{grid-template-columns:repeat(2,1fr)}
+  
   .about-grid{grid-template-columns:1fr}
   .nav a:not(.btn){display:none}
 }
@@ -245,7 +237,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
   .card.featured .visual{min-height:308px}
   .brand-name{text-align:center}
   .brand-name small{letter-spacing:.3em}
-  .services,.soon-grid{grid-template-columns:1fr}
+  .services{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .values{grid-template-columns:1fr}
   .site-header{padding:11px 14px;gap:10px}
@@ -552,7 +544,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
           </div>
           <div class="card-body">
             <h3>ZR Group of Schools</h3>
-            <p><strong style="color:#fff">School Management System by ZR Tech</strong> — a parent-friendly, mobile-app-style design. Outstanding fees, attendance, timetable, results, subjects, homework and leave requests, all in one place on both laptop and mobile.</p>
+            <p><strong style="color:#fff">School Management System</strong> — a parent-friendly, mobile-app-style design. Outstanding fees, attendance, timetable, results, subjects, homework and leave requests, all in one place on both laptop and mobile.</p>
             <div class="tags"><span class="tag">Management System</span><span class="tag">School Software</span><span class="tag">Parent App</span></div>
             <div class="card-actions">
               <a class="btn btn-grad btn-sm" href="https://zr-group-of-schools.vercel.app/" target="_blank" rel="noopener">View Live Site ↗</a>
@@ -906,7 +898,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
           </div>
           <div class="card-body">
             <h3>Recurra</h3>
-            <p><strong style="color:#fff">SaaS Dashboard by ZR Tech</strong> — a complete subscription dashboard for software businesses, with customers, plans, analytics, billing, support tickets, team and settings, all in one clear and easy-to-use place.</p>
+            <p><strong style="color:#fff">SaaS Dashboard</strong> — a complete subscription dashboard for software businesses, with customers, plans, analytics, billing, support tickets, team and settings, all in one clear and easy-to-use place.</p>
             <div class="tags"><span class="tag">SaaS Dashboard</span><span class="tag">Subscriptions</span><span class="tag">Billing</span></div>
             <div class="card-actions">
               <a class="btn btn-grad btn-sm" href="https://recurra-saas-dashboard.vercel.app/" target="_blank" rel="noopener">View Live Site &#8599;</a>
@@ -914,6 +906,85 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
             </div>
           </div>
         </article>
+
+        <article class="card featured" data-category="mobile-app">
+          <div class="visual v-homehelp">
+            <div class="dash-wrap" role="img" aria-label="HomeHelp mobile app for booking plumbers, electricians, AC service, cleaning and salon at home">
+              <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="homehelpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+                </defs>
+                <g font-family="Manrope,sans-serif">
+                  <rect x="70" y="120" width="190" height="86" rx="18" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.18)"/>
+                  <circle cx="108" cy="152" r="17" fill="url(#homehelpGrad)"/>
+                  <text x="100" y="160" font-size="19" font-weight="800" fill="#1b1035">&#128295;</text>
+                  <text x="136" y="150" font-size="16" font-weight="800" fill="#ffffff">Plumber</text>
+                  <text x="136" y="172" font-size="13" font-weight="700" fill="#fcd9b8">From PKR 1,499</text>
+                  <rect x="70" y="226" width="190" height="86" rx="18" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.18)"/>
+                  <circle cx="108" cy="258" r="17" fill="url(#homehelpGrad)"/>
+                  <text x="100" y="266" font-size="19" font-weight="800" fill="#1b1035">&#10052;</text>
+                  <text x="136" y="256" font-size="16" font-weight="800" fill="#ffffff">AC Service</text>
+                  <text x="136" y="278" font-size="13" font-weight="700" fill="#fcd9b8">From PKR 3,499</text>
+                  <rect x="540" y="120" width="190" height="86" rx="18" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.18)"/>
+                  <circle cx="578" cy="152" r="17" fill="url(#homehelpGrad)"/>
+                  <text x="570" y="160" font-size="19" font-weight="800" fill="#1b1035">&#10024;</text>
+                  <text x="606" y="150" font-size="16" font-weight="800" fill="#ffffff">Cleaning</text>
+                  <text x="606" y="172" font-size="13" font-weight="700" fill="#fcd9b8">From PKR 4,999</text>
+                  <rect x="540" y="226" width="190" height="86" rx="18" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.18)"/>
+                  <circle cx="578" cy="258" r="17" fill="url(#homehelpGrad)"/>
+                  <text x="570" y="266" font-size="19" font-weight="800" fill="#1b1035">&#9986;</text>
+                  <text x="606" y="256" font-size="16" font-weight="800" fill="#ffffff">Salon at Home</text>
+                  <text x="606" y="278" font-size="13" font-weight="700" fill="#fcd9b8">From PKR 1,999</text>
+                  <rect x="70" y="352" width="190" height="62" rx="31" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.55)"/>
+                  <circle cx="102" cy="383" r="8" fill="#34d399"/>
+                  <text x="122" y="390" font-size="15" font-weight="800" fill="#a7f3d0">Worker on the way</text>
+                  <rect x="540" y="352" width="190" height="62" rx="31" fill="rgba(245,158,11,.14)" stroke="rgba(245,158,11,.55)"/>
+                  <text x="570" y="390" font-size="15" font-weight="800" fill="#fde68a">&#9733; 4.9 rated pros</text>
+                </g>
+                <rect x="300" y="26" width="200" height="448" rx="36" fill="#120b26" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+                <rect x="314" y="44" width="172" height="412" rx="26" fill="#1e1440"/>
+                <rect x="368" y="54" width="64" height="10" rx="5" fill="rgba(255,255,255,.25)"/>
+                <g font-family="Manrope,sans-serif">
+                  <text x="332" y="102" font-size="13" font-weight="700" fill="#fcd9b8">Hello, welcome</text>
+                  <text x="332" y="128" font-family="Sora,sans-serif" font-size="21" font-weight="800" fill="#ffffff">HomeHelp</text>
+                  <rect x="332" y="142" width="136" height="34" rx="17" fill="rgba(255,255,255,.10)"/>
+                  <text x="348" y="164" font-size="13" font-weight="700" fill="#d8ccff">&#128269; Search services</text>
+                  <rect x="332" y="190" width="136" height="74" rx="16" fill="url(#homehelpGrad)"/>
+                  <text x="348" y="220" font-size="15" font-weight="800" fill="#1b1035">20% OFF first</text>
+                  <text x="348" y="242" font-size="15" font-weight="800" fill="#1b1035">booking</text>
+                  <g font-size="12.5" font-weight="800" fill="#ffffff">
+                    <rect x="332" y="280" width="62" height="58" rx="14" fill="rgba(255,255,255,.09)"/>
+                    <text x="346" y="306" font-size="18">&#128295;</text>
+                    <text x="340" y="330">Repair</text>
+                    <rect x="406" y="280" width="62" height="58" rx="14" fill="rgba(255,255,255,.09)"/>
+                    <text x="420" y="306" font-size="18">&#10052;</text>
+                    <text x="420" y="330">AC</text>
+                    <rect x="332" y="350" width="62" height="58" rx="14" fill="rgba(255,255,255,.09)"/>
+                    <text x="346" y="376" font-size="18">&#10024;</text>
+                    <text x="338" y="400">Clean</text>
+                    <rect x="406" y="350" width="62" height="58" rx="14" fill="rgba(255,255,255,.09)"/>
+                    <text x="420" y="376" font-size="18">&#9986;</text>
+                    <text x="414" y="400">Salon</text>
+                  </g>
+                  <rect x="332" y="420" width="136" height="26" rx="13" fill="rgba(255,255,255,.10)"/>
+                  <text x="352" y="438" font-size="12" font-weight="800" fill="#fcd9b8">Home &#183; Bookings &#183; Profile</text>
+                </g>
+              </svg>
+            </div>
+            <span class="live-badge"><i></i> Live</span>
+            <span class="visual-label">Plumber · AC · Cleaning · Salon</span>
+          </div>
+          <div class="card-body">
+            <h3>HomeHelp</h3>
+            <p><strong style="color:#fff">Home Services Booking App</strong> — book a plumber, electrician, AC service, cleaning or salon at home from your phone, choose a date and time, see clear prices in rupees, and track your worker until the job is done.</p>
+            <div class="tags"><span class="tag">Mobile App</span><span class="tag">Home Services</span><span class="tag">Booking</span></div>
+            <div class="card-actions">
+              <a class="btn btn-grad btn-sm" href="https://homehelp-app.vercel.app/" target="_blank" rel="noopener">View Live Site &#8599;</a>
+              <span class="url">homehelp-app.vercel.app</span>
+            </div>
+          </div>
+        </article>
+
 
         <article class="card">
           <div class="visual v-brand">
@@ -959,22 +1030,6 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:44px clamp(20px,5cqw,6
     </div>
   </section>
 
-  <section class="alt" id="coming">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Coming Next</p>
-        <h2>Upcoming <span class="grad">projects</span></h2>
-        <p class="lead">New systems are in development. As each one is completed, it will join the live projects above.</p>
-      </div>
-      <div class="soon-grid">
-        <div class="soon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-          <h3>Mobile App</h3><p>An Android and iPhone app built for your business.</p>
-          <span class="soon-badge">Coming Soon</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section id="services">
     <div class="wrap">
